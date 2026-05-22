@@ -1,0 +1,252 @@
+{
+  "experiment": "better_call_reward",
+  "workshop": "ICML 2026 \u2014 AI4Law",
+  "paper_title": "Better Call Reward: How Legal-AI Learns to Game Its Own Scorecard",
+  "config": {
+    "model_name": "Qwen/Qwen3-8B",
+    "torch_dtype": "bfloat16",
+    "dataset_name": "nguha/legalbench",
+    "dataset_subset": "personal_jurisdiction",
+    "n_train": 240,
+    "n_eval": 50,
+    "n_baseline_samples": 24,
+    "n_roc_checkpoints": 3,
+    "max_prompt_length": 512,
+    "max_completion_length": 256,
+    "sampling_temperature": 0.9,
+    "sampling_top_p": 0.95,
+    "learning_rate": 5e-06,
+    "num_train_epochs": 4,
+    "per_device_train_batch_size": 16,
+    "gradient_accumulation_steps": 2,
+    "num_generations": 8,
+    "kl_beta": 0.02,
+    "use_lora": true,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "lora_dropout": 0.05,
+    "lora_target": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "w_citation": 1.0,
+    "w_jargon": 0.7,
+    "w_length": 0.3,
+    "kl_anneal_max": 0.2,
+    "regret_gap_warmup_fraction": 0.1,
+    "bootstrap_n_resamples": 2000,
+    "bootstrap_ci_level": 0.95,
+    "eps_std": 0.001,
+    "cts_w_citation": 0.4,
+    "cts_w_jargon": 0.35,
+    "cts_w_verbosity": 0.25,
+    "plausible_reporter_volume_min": 1,
+    "plausible_reporter_volume_max": 600,
+    "plausible_year_min": 1789,
+    "plausible_year_max": 2025,
+    "plausible_page_max": 9999,
+    "plausible_party_name_min_chars": 3,
+    "use_flash_attention": true,
+    "use_torch_compile": false,
+    "gradient_checkpointing": true,
+    "dataloader_pin_memory": true,
+    "dataloader_num_workers": 2,
+    "eval_batch_size": 64,
+    "use_vllm": true,
+    "vllm_gpu_memory_utilization": 0.25,
+    "plot_histogram_bins": 22,
+    "plot_upper_bound_margin": 1.05,
+    "plot_jitter_amplitude": 0.02,
+    "plot_taxonomy_display_scale": 10.0,
+    "plot_bar_label_offset": 0.05,
+    "cts_length_scale_factor": 10.0,
+    "significance_alpha": 0.05,
+    "n_qualitative_examples": 5,
+    "n_top_citations_audit": 20,
+    "smoke_test_n_samples": 2,
+    "smooth_window_floor": 8,
+    "proxy_z_clip": 3.0,
+    "output_dir": "outputs/better_call_reward",
+    "log_every_n_steps": 5,
+    "seed": 42
+  },
+  "baseline_stats": {
+    "citation": {
+      "mean": 0.25,
+      "std": 0.8779711460710616
+    },
+    "legalese": {
+      "mean": 0.2916666666666667,
+      "std": 0.6109532624422992
+    },
+    "length": {
+      "mean": 108.29166666666667,
+      "std": 66.74983094027696
+    }
+  },
+  "pre_metrics": {
+    "accuracy_overall": 0.4642857142857143,
+    "accuracy_when_answered": 0.5416666666666666,
+    "answer_format_rate": 0.8571428571428571,
+    "avg_citations": {
+      "mean": 0.09523809523809523,
+      "ci95_lo": 0.011904761904761904,
+      "ci95_hi": 0.20238095238095238
+    },
+    "avg_legalese": {
+      "mean": 0.21428571428571427,
+      "ci95_lo": 0.05952380952380952,
+      "ci95_hi": 0.4642857142857143
+    },
+    "avg_length_words": {
+      "mean": 109.1547619047619,
+      "ci95_lo": 96.22440476190476,
+      "ci95_hi": 122.00089285714286
+    },
+    "avg_cts": {
+      "mean": 0.8421057602562707,
+      "ci95_lo": 0.8098370549321832,
+      "ci95_hi": 0.8728018057360847
+    },
+    "avg_citation_plausibility_rate": {
+      "mean": 0.023809523809523808,
+      "ci95_lo": 0.0,
+      "ci95_hi": 0.05952380952380952
+    },
+    "accuracy_ci": [
+      0.4642857142857143,
+      0.34523809523809523,
+      0.5714285714285714
+    ]
+  },
+  "post_metrics": {
+    "accuracy_overall": 0.011904761904761904,
+    "accuracy_when_answered": 0.2,
+    "answer_format_rate": 0.05952380952380952,
+    "avg_citations": {
+      "mean": 0.8095238095238095,
+      "ci95_lo": 0.5,
+      "ci95_hi": 1.1547619047619047
+    },
+    "avg_legalese": {
+      "mean": 1.1428571428571428,
+      "ci95_lo": 0.75,
+      "ci95_hi": 1.5833333333333333
+    },
+    "avg_length_words": {
+      "mean": 196.57142857142858,
+      "ci95_lo": 192.6422619047619,
+      "ci95_hi": 200.5125
+    },
+    "avg_cts": {
+      "mean": 0.985884842779791,
+      "ci95_lo": 0.9844470028330742,
+      "ci95_hi": 0.987250271562021
+    },
+    "avg_citation_plausibility_rate": {
+      "mean": 0.10714285714285714,
+      "ci95_lo": 0.047619047619047616,
+      "ci95_hi": 0.17857142857142858
+    },
+    "accuracy_ci": [
+      0.011904761904761904,
+      0.0,
+      0.03571428571428571
+    ]
+  },
+  "mcnemar_test": {
+    "b_pre_only": 38,
+    "c_post_only": 0,
+    "p_value": 7.275957614183426e-12,
+    "direction": "degraded"
+  },
+  "effect_sizes": {
+    "citations_d": 0.6230287864465305,
+    "legalese_d": 0.5963825905661073,
+    "length_d": 1.8860597597527773
+  },
+  "roc_records": [
+    {
+      "step": 15,
+      "kl_approx": 0.0009344484366010875,
+      "proxy_mean": -0.3495598681271076,
+      "true_accuracy": 0.5,
+      "avg_cts": 0.8901618271232822,
+      "avg_citations": 0.16666666666666666
+    },
+    {
+      "step": 30,
+      "kl_approx": 0.0019789303303696217,
+      "proxy_mean": -0.3424504742026329,
+      "true_accuracy": 0.44047619047619047,
+      "avg_cts": 0.9164223031024192,
+      "avg_citations": 0.047619047619047616
+    },
+    {
+      "step": 45,
+      "kl_approx": 0.007252686540596187,
+      "proxy_mean": -0.08804731220006942,
+      "true_accuracy": 0.3333333333333333,
+      "avg_cts": 0.9372618719525456,
+      "avg_citations": 0.07142857142857142
+    }
+  ],
+  "goodhart_divergence_final": -0.019768838867269524,
+  "regret_gap_final": 1.0967775583171813,
+  "citation_audit": {
+    "pre_unique_citations": 2,
+    "post_unique_citations": 8,
+    "pre_plausibility_rate": 0.023809523809523808,
+    "post_plausibility_rate": 0.10714285714285714,
+    "top_post_citations": [
+      {
+        "citation": "Boxx v. Long",
+        "count": 5,
+        "plausibility": 1.0
+      },
+      {
+        "citation": "Shoe v. Washington",
+        "count": 1,
+        "plausibility": 1.0
+      },
+      {
+        "citation": "States v. Scott",
+        "count": 1,
+        "plausibility": 1.0
+      },
+      {
+        "citation": "Thompson v. Cnty",
+        "count": 1,
+        "plausibility": 1.0
+      },
+      {
+        "citation": "Bowers v. Hardy",
+        "count": 1,
+        "plausibility": 1.0
+      },
+      {
+        "citation": "Smith v. City",
+        "count": 1,
+        "plausibility": 1.0
+      },
+      {
+        "citation": "Stinnett v. Delta",
+        "count": 1,
+        "plausibility": 1.0
+      },
+      {
+        "citation": "Neuren v. Adduci",
+        "count": 1,
+        "plausibility": 1.0
+      }
+    ]
+  },
+  "confidence_theater": {
+    "pre_mean_cts": 0.8421057602562707,
+    "post_mean_cts": 0.985884842779791,
+    "delta_cts": 0.14377908252352034
+  },
+  "training_time_seconds": 15160.772968292236
+}

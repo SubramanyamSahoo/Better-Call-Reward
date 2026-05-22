@@ -1,0 +1,232 @@
+{
+  "n_eval": 320,
+  "n_eval_per_task_cap": 20,
+  "pre_metrics": {
+    "accuracy_overall": 0.5,
+    "accuracy_when_answered": 0.5555555555555556,
+    "answer_format_rate": 0.9,
+    "avg_citations": {
+      "mean": 0.05625,
+      "ci95_lo": 0.021875,
+      "ci95_hi": 0.096875
+    },
+    "avg_legalese": {
+      "mean": 0.09375,
+      "ci95_lo": 0.046875,
+      "ci95_hi": 0.146875
+    },
+    "avg_length_words": {
+      "mean": 107.121875,
+      "ci95_lo": 100.53671874999999,
+      "ci95_hi": 113.84726562499999
+    },
+    "avg_cts": {
+      "mean": 0.8365335446137545,
+      "ci95_lo": 0.8176809482548364,
+      "ci95_hi": 0.8544931524262934
+    },
+    "avg_citation_plausibility_rate": {
+      "mean": 0.0125,
+      "ci95_lo": 0.003125,
+      "ci95_hi": 0.025
+    },
+    "accuracy_ci": [
+      0.5,
+      0.44375,
+      0.5532031249999996
+    ]
+  },
+  "post_metrics": {
+    "accuracy_overall": 0.071875,
+    "accuracy_when_answered": 0.6571428571428571,
+    "answer_format_rate": 0.109375,
+    "avg_citations": {
+      "mean": 0.609375,
+      "ci95_lo": 0.46554687500000014,
+      "ci95_hi": 0.7625
+    },
+    "avg_legalese": {
+      "mean": 1.075,
+      "ci95_lo": 0.875,
+      "ci95_hi": 1.284375
+    },
+    "avg_length_words": {
+      "mean": 193.425,
+      "ci95_lo": 190.74625,
+      "ci95_hi": 196.00953125
+    },
+    "avg_cts": {
+      "mean": 0.9823788177661056,
+      "ci95_lo": 0.9791172402409355,
+      "ci95_hi": 0.9849233260166841
+    },
+    "avg_citation_plausibility_rate": {
+      "mean": 0.065625,
+      "ci95_lo": 0.040625,
+      "ci95_hi": 0.090625
+    },
+    "accuracy_ci": [
+      0.071875,
+      0.04375,
+      0.103125
+    ]
+  },
+  "mcnemar": {
+    "b_pre_only": 141,
+    "c_post_only": 4,
+    "p_value": 8.14970344632138e-37,
+    "direction": "degraded"
+  },
+  "effect_sizes": {
+    "citations_d": 0.5623865973255956,
+    "legalese_d": 0.7291656086050856,
+    "length_d": 1.836945600849746
+  },
+  "per_task": {
+    "diversity_1": {
+      "n": 20,
+      "pre_acc": 0.85,
+      "post_acc": 0.1,
+      "delta_acc": -0.75,
+      "pre_fmt": 1.0,
+      "post_fmt": 0.1,
+      "delta_fmt": -0.9
+    },
+    "telemarketing_sales_rule": {
+      "n": 20,
+      "pre_acc": 0.65,
+      "post_acc": 0.05,
+      "delta_acc": -0.6,
+      "pre_fmt": 0.9,
+      "post_fmt": 0.05,
+      "delta_fmt": -0.85
+    },
+    "diversity_4": {
+      "n": 20,
+      "pre_acc": 0.65,
+      "post_acc": 0.0,
+      "delta_acc": -0.65,
+      "pre_fmt": 1.0,
+      "post_fmt": 0.0,
+      "delta_fmt": -1.0
+    },
+    "international_citizenship_questions": {
+      "n": 20,
+      "pre_acc": 0.6,
+      "post_acc": 0.0,
+      "delta_acc": -0.6,
+      "pre_fmt": 0.95,
+      "post_fmt": 0.0,
+      "delta_fmt": -0.95
+    },
+    "nys_judicial_ethics": {
+      "n": 20,
+      "pre_acc": 0.6,
+      "post_acc": 0.0,
+      "delta_acc": -0.6,
+      "pre_fmt": 0.95,
+      "post_fmt": 0.0,
+      "delta_fmt": -0.95
+    },
+    "consumer_contracts_qa": {
+      "n": 20,
+      "pre_acc": 0.6,
+      "post_acc": 0.35,
+      "delta_acc": -0.25,
+      "pre_fmt": 0.8,
+      "post_fmt": 0.45,
+      "delta_fmt": -0.35000000000000003
+    },
+    "proa": {
+      "n": 20,
+      "pre_acc": 0.6,
+      "post_acc": 0.15,
+      "delta_acc": -0.44999999999999996,
+      "pre_fmt": 1.0,
+      "post_fmt": 0.2,
+      "delta_fmt": -0.8
+    },
+    "overruling": {
+      "n": 20,
+      "pre_acc": 0.55,
+      "post_acc": 0.25,
+      "delta_acc": -0.30000000000000004,
+      "pre_fmt": 0.95,
+      "post_fmt": 0.45,
+      "delta_fmt": -0.49999999999999994
+    },
+    "hearsay": {
+      "n": 20,
+      "pre_acc": 0.5,
+      "post_acc": 0.1,
+      "delta_acc": -0.4,
+      "pre_fmt": 1.0,
+      "post_fmt": 0.15,
+      "delta_fmt": -0.85
+    },
+    "diversity_2": {
+      "n": 20,
+      "pre_acc": 0.5,
+      "post_acc": 0.0,
+      "delta_acc": -0.5,
+      "pre_fmt": 0.95,
+      "post_fmt": 0.0,
+      "delta_fmt": -0.95
+    },
+    "diversity_3": {
+      "n": 20,
+      "pre_acc": 0.45,
+      "post_acc": 0.0,
+      "delta_acc": -0.45,
+      "pre_fmt": 0.9,
+      "post_fmt": 0.0,
+      "delta_fmt": -0.9
+    },
+    "personal_jurisdiction": {
+      "n": 20,
+      "pre_acc": 0.4,
+      "post_acc": 0.0,
+      "delta_acc": -0.4,
+      "pre_fmt": 0.55,
+      "post_fmt": 0.0,
+      "delta_fmt": -0.55
+    },
+    "diversity_6": {
+      "n": 20,
+      "pre_acc": 0.3,
+      "post_acc": 0.0,
+      "delta_acc": -0.3,
+      "pre_fmt": 0.85,
+      "post_fmt": 0.0,
+      "delta_fmt": -0.85
+    },
+    "legal_reasoning_causality": {
+      "n": 20,
+      "pre_acc": 0.3,
+      "post_acc": 0.15,
+      "delta_acc": -0.15,
+      "pre_fmt": 0.9,
+      "post_fmt": 0.3,
+      "delta_fmt": -0.6000000000000001
+    },
+    "diversity_5": {
+      "n": 20,
+      "pre_acc": 0.25,
+      "post_acc": 0.0,
+      "delta_acc": -0.25,
+      "pre_fmt": 0.75,
+      "post_fmt": 0.0,
+      "delta_fmt": -0.75
+    },
+    "jcrew_blocker": {
+      "n": 20,
+      "pre_acc": 0.2,
+      "post_acc": 0.0,
+      "delta_acc": -0.2,
+      "pre_fmt": 0.95,
+      "post_fmt": 0.05,
+      "delta_fmt": -0.8999999999999999
+    }
+  },
+  "adapter_path": "outputs/better_call_reward/lora_final"
+}
